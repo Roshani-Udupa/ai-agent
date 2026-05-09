@@ -46,7 +46,7 @@ def generate_content(client, messages, verbose):
     if verbose:
         print("Prompt tokens:", response.usage_metadata.prompt_token_count)
         print("Response tokens:", response.usage_metadata.candidates_token_count)
-    
+
     if response.candidates:
         for candidate in response.candidates:
             messages.append(candidate.content)
@@ -55,7 +55,7 @@ def generate_content(client, messages, verbose):
         print("Response:")
         print(response.text)
         return True
-    
+
     function_response = []
 
     for function_call in response.function_calls:
@@ -69,7 +69,7 @@ def generate_content(client, messages, verbose):
         if verbose:
             print(f"-> {function_call_result.parts[0].function_response.response}")
         function_response.append(function_call_result.parts[0])
-    
+
     messages.append(types.Content(role="tool", parts=function_response))
     return False
 

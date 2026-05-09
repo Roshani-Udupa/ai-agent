@@ -1,6 +1,8 @@
 from functions.run_python_file import run_python_file
+
+
 def test_run_python_file():
-    res = run_python_file("calculator","main.py")
+    res = run_python_file("calculator", "main.py")
     print("Result for main.py:")
     print(res)
 
@@ -23,6 +25,7 @@ def test_run_python_file():
     res = run_python_file("calculator", "lorem.txt")
     print("Result for lorem.txt:")
     print(res)
+
 
 if __name__ == "__main__":
     test_run_python_file()
