@@ -7,5 +7,6 @@ wheels/
 *.egg-info
 .env
 .ruff_cache/
+.pytest_cache/
 # Virtual environments
 .venv

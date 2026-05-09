@@ -1,23 +1,28 @@
-from functions.get_file_content import get_file_content
+from functions.get_files_info import get_files_info
 
 
-def test_get_file_content():
-    res = get_file_content("calculator", "main.py")
-    print("Result for main.py:")
-    print(res)
+def test_get_files_info_current_directory():
+    result = get_files_info("calculator", ".")
 
-    res = get_file_content("calculator", "pkg/calculator.py")
-    print("Result for pkg/calculator.py:")
-    print(res)
-
-    res = get_file_content("calculator", "/bin/cat")
-    print("Result for /bin/cat:")
-    print(res)
-
-    res = get_file_content("calculator", "pkg/does_not_exist.py")
-    print("Result for pkg/does_not_exist.py:")
-    print(res)
+    assert "main.py" in result
+    assert "tests.py" in result
+    assert "pkg" in result
 
 
-if __name__ == "__main__":
-    test_get_file_content()
+def test_get_files_info_pkg_directory():
+    result = get_files_info("calculator", "pkg")
+
+    assert "calculator.py" in result
+    assert "render.py" in result
+
+
+def test_get_files_info_bin_directory():
+    result = get_files_info("calculator", "/bin")
+
+    assert "outside the permitted working directory" in result
+
+
+def test_get_files_info_parent_directory():
+    result = get_files_info("calculator", "../")
+
+    assert "outside the permitted working directory" in result
